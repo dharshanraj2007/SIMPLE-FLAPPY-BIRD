@@ -1,0 +1,260 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #70c5ce;
+    font-family: Arial, sans-serif;
+}
+#game-container {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    border: 2px solid #000;
+    background: linear-gradient(to bottom, #87ceeb 0%, #70c5ce 100%);
+    overflow: hidden;
+}
+
+#background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+#sun {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #ffd700 0%, #ff8c00 70%, transparent 100%);
+    border-radius: 50%;
+    top: 20px;
+    right: 50px;
+    box-shadow: 0 0 20px #ffd700;
+}
+
+.mountain {
+    position: absolute;
+    width: 200px;
+    height: 150px;
+    background: linear-gradient(to top, #8b4513 0%, #a0522d 50%, #fffafa 100%);
+    clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+}
+
+.cloud {
+    position: absolute;
+    width: 60px;
+    height: 30px;
+    background-color: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-400px); }
+}
+
+#ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(to top, #8b4513 0%, #a0522d 50%);
+    border-top: 2px solid #654321;
+}
+
+.cloud::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    top: -10px;
+    left: 10px;
+}
+
+.cloud::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    top: -5px;
+    right: 10px;
+}
+
+.tree {
+    position: absolute;
+    width: 40px;
+    height: 80px;
+    background-color: #8b4513;
+    border-radius: 5px 5px 0 0;
+}
+
+.tree::before {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background-color: #228b22;
+    border-radius: 50%;
+    top: -40px;
+    left: -10px;
+}
+
+.monster {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #8b0000;
+    border-radius: 50%;
+    border: 2px solid #000;
+}
+
+.monster::before {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #000;
+    border-radius: 50%;
+    top: 8px;
+    left: 8px;
+}
+
+.monster::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #000;
+    border-radius: 50%;
+    top: 8px;
+    right: 8px;
+}
+
+#bird {
+    position: absolute;
+    width: 34px;
+    height: 24px;
+    background-color: #ffd700;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    top: 250px;
+    left: 50px;
+    border: 2px solid #ff8c00;
+}
+
+#bird::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #000;
+    border-radius: 50%;
+    top: 8px;
+    left: 20px;
+}
+
+#bird::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 6px;
+    background-color: #ff4500;
+    border-radius: 50%;
+    top: 12px;
+    left: 26px;
+}
+
+.wing {
+    position: absolute;
+    width: 20px;
+    height: 10px;
+    background-color: #ff8c00;
+    border-radius: 50%;
+    top: 5px;
+    left: 7px;
+    animation: flap 0.3s infinite alternate;
+}
+
+@keyframes flap {
+    0% { transform: rotate(-10deg); }
+    100% { transform: rotate(10deg); }
+}
+
+.pipe {
+    position: absolute;
+    width: 60px;
+    background-color: #228b22;
+    bottom: 0;
+    border: 2px solid #006400;
+    border-bottom: none;
+}
+
+.pipe::before {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 20px;
+    background-color: #228b22;
+    top: -20px;
+    left: -5px;
+    border: 2px solid #006400;
+    border-bottom: none;
+}
+
+.pipe-top {
+    top: 0;
+    bottom: auto;
+    border: 2px solid #006400;
+    border-top: none;
+}
+
+.pipe-top::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 20px;
+    background-color: #228b22;
+    bottom: -20px;
+    left: -5px;
+    border: 2px solid #006400;
+    border-top: none;
+}
+
+#score {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    color: #fff;
+    font-weight: bold;
+}
+
+#game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+}
+
+#game-over h2 {
+    margin-bottom: 20px;
+}
+
+#restart {
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #ffd700;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
